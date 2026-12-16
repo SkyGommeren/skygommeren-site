@@ -270,6 +270,7 @@ nav a{padding:6px 0}
 .so-name::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(6px,.9vw,12px);background:var(--ink)}
 .pv-head h1{font-size:clamp(36px,5.5vw,84px);line-height:.95;letter-spacing:-.045em}
 .pv-stills h2{font-size:18px;letter-spacing:-.02em}
+.pv-desc{max-width:62ch;margin:40px auto 0;font-size:17px;line-height:1.6;color:var(--ink);text-align:center}
 .pv-next-t{font-size:clamp(28px,4vw,52px);letter-spacing:-.04em}
 .tag,.col .cnt{font-weight:500}
 dialog::backdrop{background:rgba(26,26,26,.97)}
@@ -282,6 +283,7 @@ dialog::backdrop{background:rgba(26,26,26,.97)}
 </style>
 <script>
 {
+const desc={"replace-me": "A noir detective music video for Lonnie, an artist with 80K+ monthly listeners. Shot in our apartment's dining area on rented gear.", "life-is-not-fair": "A hyperpop rap music video for J3Mob.", "mallory": "A short film produced by Kiki Films and Media Productions, following five cousins at a winter cabin.", "too-good-for-me": "A Fincher-inspired music video for Lonnie, an artist with 80K+ monthly listeners.", "carbon-is-a-human-cat": "A run-and-gun music video for J3Mob, shot around Los Angeles.", "felo-de-se": "A CSUN short film about a group of kids whose ritual goes terribly wrong.", "cherry-blossom": "A music video for the indie rock band The Ionics, shot in Bakersfield.", "titan": "A sci-fi short film about a bounty hunter delivering an important package.", "before-it-all-ends": "An experimental short film following Guy, a man who inexplicably lives for 10,000 years, from the age of cavemen until he is the last human left on an Earth devastated by nuclear war."};
 const cine=[
 ['Replace Me','Lonnie','Music video','2026','rfGClhGrau0','','Director of Photography'],
 ['Life Is Not Fair','J3Mob','Music video','2024','dxYhDeRsrP0','','Director of Photography'],
@@ -316,6 +318,7 @@ pv.innerHTML=`<a class="lbl back" href="#${sec.toLowerCase()}">← back</a>
 <div class="pv-head"><h1>${esc(t)}${a?` — ${esc(a)}`:''}</h1><p class="pv-meta">${esc(k)} · ${esc(y)}${role?` · ${esc(role)}`:''}${tag?` · ${esc(tag)}`:''}</p></div>
 <div class="pv-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="${esc(t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 <p class="pv-yt"><a class="lbl" href="${yt}">watch on youtube →</a></p>
+${desc[slug(t)]?`<p class="pv-desc">${esc(desc[slug(t)])}</p>`:''}
 <section class="pv-stills" aria-label="Behind the scenes"><h2>${['felo-de-se','too-good-for-me'].includes(slug(t))?'Stills &amp; behind the scenes':bts[slug(t)]?'Behind the scenes':'Stills &amp; behind the scenes'}</h2>${bts[slug(t)]?`<div class="pv-bts">${bts[slug(t)].map((n,k)=>`<button type="button" class="bts-btn" data-k="${k}" aria-label="Open behind-the-scenes photo ${k+1}"><img src="images/projects/${slug(t)}/${n}-sm.jpg" alt="Behind the scenes on ${esc(t)}" loading="lazy"></button>`).join('')}</div>`:`<div class="pv-grid"><div class="frame"><span class="ph">still</span></div><div class="frame"><span class="ph">still</span></div><div class="frame"><span class="ph">bts</span></div></div>`}</section>
 <a class="pv-next" href="#p-${slug(nx[0])}"><span class="lbl">next project →</span><span class="pv-next-t">${esc(nx[0])}${nx[1]?` — ${esc(nx[1])}`:''}</span></a>`;
 mainEl.hidden=true;pv.hidden=false;window.scrollTo(0,0);
