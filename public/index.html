@@ -283,6 +283,7 @@ dialog::backdrop{background:rgba(26,26,26,.97)}
 .pv-bts button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 a.card:hover,a.card:hover *,.col:hover,.col:hover *,.pv-bts button:hover img,a:has(img):hover{opacity:1}
+.card .yt[data-p="life-is-not-fair"]{transform:scale(1.05)}
 </style>
 <script>
 {
@@ -303,7 +304,7 @@ const dir=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const card=([t,a,k,y,id,tag,role])=>`<a class="card" href="#p-${slug(t)}">
-<div class="frame"><img class="yt" alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg">${tag?`<span class="tag">${esc(tag)}</span>`:''}<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span><span class="ph">Still coming</span></div>
+<div class="frame"><img class="yt" data-p="${slug(t)}" alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg">${tag?`<span class="tag">${esc(tag)}</span>`:''}<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span><span class="ph">Still coming</span></div>
 <div><div class="ttl">${esc(t)}${a?` — ${esc(a)}`:''}</div><div class="meta">${esc(k)} · ${esc(y)}${role?` · ${esc(role)}`:''}</div><span class="lbl">${tag?'view project':'watch film'} →</span></div></a>`;
 document.getElementById('cine').innerHTML=cine.map(card).join('');
 document.getElementById('dir').innerHTML=dir.map(card).join('');
