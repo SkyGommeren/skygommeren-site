@@ -279,8 +279,10 @@ dialog::backdrop{background:rgba(26,26,26,.97)}
 .pv-bts{columns:3 260px;column-gap:12px}
 .pv-bts button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:var(--tile);cursor:zoom-in;break-inside:avoid}
 .pv-bts img{display:block;width:100%;height:auto;transition:opacity .25s}
-.pv-bts button:hover img{opacity:.85}
+
 .pv-bts button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+a.card:hover,a.card:hover *,.col:hover,.col:hover *,.pv-bts button:hover img,a:has(img):hover{opacity:1}
 </style>
 <script>
 {
