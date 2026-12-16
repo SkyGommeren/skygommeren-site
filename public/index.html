@@ -304,7 +304,7 @@ const card=([t,a,k,y,id,tag,role])=>`<a class="card" href="#p-${slug(t)}">
 <div><div class="ttl">${esc(t)}${a?` — ${esc(a)}`:''}</div><div class="meta">${esc(k)} · ${esc(y)}${role?` · ${esc(role)}`:''}</div><span class="lbl">${tag?'view project':'watch film'} →</span></div></a>`;
 document.getElementById('cine').innerHTML=cine.map(card).join('');
 document.getElementById('dir').innerHTML=dir.map(card).join('');
-const bts={'too-good-for-me':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'felo-de-se':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'replace-me':['bts-01', 'bts-02', 'bts-03'],'before-it-all-ends':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06'],'mallory':['bts-04', 'bts-09', 'bts-02', 'bts-05', 'bts-12', 'bts-10', 'bts-07', 'bts-11', 'bts-08', 'bts-06']};
+const bts={'life-is-not-fair':['bts-01','bts-02','bts-03','bts-04','bts-05','bts-06','bts-07','bts-08','bts-09'],'too-good-for-me':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'felo-de-se':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'replace-me':['bts-01', 'bts-02', 'bts-03'],'before-it-all-ends':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06'],'mallory':['bts-04', 'bts-09', 'bts-02', 'bts-05', 'bts-12', 'bts-10', 'bts-07', 'bts-11', 'bts-08', 'bts-06']};
 const projects=[...cine.map(p=>[...p,'Cinematography']),...dir.map(p=>[...p,'Directing'])];
 const pv=document.getElementById('project'),mainEl=document.getElementById('main');
 const route=()=>{
