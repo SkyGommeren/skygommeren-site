@@ -335,11 +335,11 @@ const dcols=[{"title": "Color Markers", "sub": "Marker & ink", "dir": "images/dr
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
 let cur=0,list=[];
 const cols=[
-{title:'Bingham Lake',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/bingham-lake',items:['lake-reflection','water-portrait','figure-trees','sunset-ridge','mist-1','hikers','wildflowers','mist-2','figure-trees-wide','camp-dinner']},
-{title:'Space Guy',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/space-guy',pos:'48% 50%',items:['low-angle', 'ketchup', 'shadow-wall', 'window-fries', 'tongue', 'lean-1', 'lean-2', 'drinking', 'mirror']},
-{title:'Subliminal',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/subliminal',items:['light-trace','sunset-blur','dash-trails','motel-sign','blue-ghost','night-lights']},
 {title:'Siskiyou',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/siskiyou',items:['roof-smoke', 'cabin-smoke', 'forest-rays', 'trail', 'creek-walk', 'rapids', 'waterfall', 'river', 'ferns', 'roof-close', 'cabin-wide', 'shelter', 'tent', 'lagoon', 'beach']},
-{title:'China',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/china',items:['prayer-wheel', 'horse-fog', 'misty-hills', 'pinwheels', 'courtyard', 'market', 'sunlit-street', 'xiangqi', 'mirror', 'dog', 'night-buildings', 'shadow-wall']}
+{title:'Space Guy',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/space-guy',pos:'48% 50%',items:['low-angle', 'ketchup', 'shadow-wall', 'window-fries', 'tongue', 'lean-1', 'lean-2', 'drinking', 'mirror']},
+{title:'China',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/china',items:['prayer-wheel', 'horse-fog', 'misty-hills', 'pinwheels', 'courtyard', 'market', 'sunlit-street', 'xiangqi', 'mirror', 'dog', 'night-buildings', 'shadow-wall']},
+{title:'Bingham Lake',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/bingham-lake',items:['lake-reflection','water-portrait','figure-trees','sunset-ridge','mist-1','hikers','wildflowers','mist-2','figure-trees-wide','camp-dinner']},
+{title:'Subliminal',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/subliminal',items:['light-trace','sunset-blur','dash-trails','motel-sign','blue-ghost','night-lights']}
 ];
 const colCard=(c,ci,kind)=>`<button type="button" class="col" data-c="${ci}" aria-label="Open ${esc(c.title)} ${kind} collection, ${c.items.length} ${kind}s"><div class="cv"><img src="${c.cover||`${c.dir}/${c.items[0]}-sm.jpg`}" alt="" loading="lazy" style="object-position:${c.pos||'50% 50%'}"><span class="cnt">${c.items.length} ${kind}s</span></div><h3>${esc(c.title)}</h3><span class="y">${c.sub?esc(c.sub):esc(c.year)+(c.camera?` · ${esc(c.camera)}`:'')}</span></button>`;
 document.getElementById('cols').innerHTML=cols.map((c,ci)=>colCard(c,ci,'photo')).join('');
