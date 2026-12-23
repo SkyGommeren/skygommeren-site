@@ -127,6 +127,7 @@ const projectPage = (p) => {
   if (!isFilm(p)) return `<article class="proj">${top}<p class="meta">${p.year ? p.year + ', ' : ''}${count(p)}<br><span>${esc(p.kind)}</span></p>${photos(p)}</article>${end}`;
   return `<article class="proj">${top}<p class="meta">${esc(line(p))}<br><span>${esc(p.role)}</span></p>
 <a class="video" href="${watch(p)}" data-yt="${esc(p.yt)}" aria-label="Play ${esc(p.title)}"><img src="${p.img}" alt="Frame from ${esc(p.title)}"><span class="go"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0v22l20-11z" fill="currentColor"/></svg>Play</span></a>
+<p class="yt"><a href="${watch(p)}">Watch on YouTube</a></p>
 <p class="say">${esc(p.text)}</p>
 ${p.items.length ? `<section class="block"><h2>Behind the scenes</h2>${photos(p)}</section>` : ''}</article>${end}`;
 };
@@ -178,7 +179,7 @@ page.addEventListener('click', (e) => {
     e.preventDefault();
     const box = document.createElement('div');
     box.className = 'video';
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="${esc(shown.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="${esc(shown.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     v.replaceWith(box);
     box.firstChild.focus();
   }
