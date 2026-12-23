@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sky Gommeren — Cinematographer, Gaffer</title>
-<meta name="claude:search" content="A dark charcoal, image-led portfolio website with tight grotesk headings for a Los Angeles cinematographer and gaffer. Visitors browse cinematography and directing projects, music videos and short films, with links to watch each one, plus drawing collections by medium, photography collections with a full-screen viewer, a bio and contact links. It resembles a film director of photography's reel site.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' letter-spacing='2' text-anchor='middle' fill='%23dcdcd8'%3ESG%3C/text%3E%3C/svg%3E">
-<link rel="artifact-thumbnail" href="images/share-v2.jpg">
+<meta name="claude:search" content="A near-black, full-screen portfolio website for a Los Angeles cinematographer and gaffer. Heavy condensed capitals flicker on over a blurred film frame, and four section titles open into lists of projects. Every film, photo series and drawing collection has its own page with video, stills, a full-screen viewer and similar projects at the bottom. It resembles a film director of photography's reel site.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Sky Gommeren is a cinematographer and gaffer based in Los Angeles, working on short films and music videos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skygommeren.com/">
@@ -15,354 +14,57 @@
 <meta property="og:image" content="https://skygommeren.com/images/share-v2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1a1a1a">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0c0c0c;--ink:#e8e6e1;--dim:#9a978f;--line:#2a2927;--tile:#1c1c1a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}a:hover{color:#fff}
-.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.frame{position:relative;background:var(--tile);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.frame .ph{font-size:13px;color:#6f6c66}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<style>
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:28px}
-.logo{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px}
-nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px}
-nav a{padding:10px 0}
-nav .m{color:var(--dim)}
-</style>
-<div class="wrap">
-<header>
-<a class="logo" href="#top">Sky Gommeren</a>
-<nav aria-label="Main">
-<a href="#cinematography">Cinematography</a><a href="#directing">Directing</a><a class="m" href="#drawings">Drawings</a><a class="m" href="#photography">Photography</a><a class="m" href="#about">About</a>
-</nav>
+<header class="top">
+<a class="globe" id="globe" href="#home" aria-label="Home"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M91.1 198.9C67.7 197.1 48.2 188.2 31.0 171.5C6.7 148.0 -3.5 118.8 1.2 86.4C7.3 44.1 36.4 11.8 76.7 2.6C91.5 -0.7 107.9 -0.8 122.4 2.3C155.7 9.6 183.1 34.3 194.4 67.3C206.9 103.7 197.7 143.1 170.3 170.6C154.2 186.8 134.8 196.2 112.3 198.6C108.7 199.0 94.8 199.2 91.1 198.9zM85.8 189.6C85.8 189.3 84.2 185.2 82.1 180.3C74.7 162.7 73.4 159.7 72.7 157.2C71.6 153.8 71.1 152.7 70.2 151.9L69.4 151.2L62.5 151.2C51.8 151.3 51.5 151.3 51.5 152.7C51.5 153.7 57.0 162.5 60.8 167.5C66.8 175.5 78.1 186.2 83.7 189.3C85.4 190.2 85.7 190.2 85.8 189.6zM95.9 189.1C96.5 188.7 96.5 187.3 96.5 170.2C96.5 151.3 96.6 151.9 95.3 151.2C94.5 150.8 81.5 151.1 80.4 151.5C79.3 152.0 79.4 152.6 80.9 157.5C83.3 165.6 86.6 173.7 91.4 183.2C93.8 188.2 95.0 189.7 95.9 189.1zM105.9 188.2C108.1 185.5 113.9 172.6 118.5 159.9C121.2 152.7 121.2 151.9 119.3 151.4C117.9 151.1 105.9 151.2 105.0 151.5C103.6 152.1 103.7 151.5 103.7 169.7C103.7 186.6 103.8 188.6 104.6 189.1C105.0 189.3 105.0 189.3 105.9 188.2zM117.7 188.4C119.0 187.8 124.9 183.3 128.5 179.9C134.5 174.3 139.3 168.5 143.7 161.2C144.5 159.9 145.9 157.7 146.8 156.3C149.2 152.3 149.4 151.9 148.4 151.3C147.8 150.9 142.9 150.9 135.1 151.3C132.8 151.5 132.4 151.4 132.2 151.1C132.0 150.6 131.8 150.7 130.6 151.6C129.2 152.7 129.4 152.5 126.0 161.9C122.3 172.0 121.9 172.9 118.6 180.2C117.1 183.5 115.8 186.5 115.8 186.9C115.4 189.1 115.4 188.9 116.2 188.8C116.7 188.7 117.3 188.5 117.7 188.4zM67.6 186.0C68.3 185.1 68.3 185.1 66.5 184.1C65.4 183.6 64.5 182.7 60.3 177.9C53.7 170.3 51.0 166.7 47.6 160.9C41.4 150.2 43.0 151.3 33.0 151.3C23.9 151.3 24.0 151.3 24.0 152.7C24.0 154.0 24.1 154.3 29.2 160.3C38.3 170.9 52.9 181.7 63.5 185.6C67.2 187.0 66.9 186.9 67.6 186.0zM134.7 186.3C138.3 185.3 145.9 181.3 151.2 177.7C157.2 173.6 161.3 170.2 168.8 162.5C174.9 156.4 176.1 154.7 176.1 152.8L176.1 151.5L175.3 151.4C174.8 151.3 171.1 151.2 167.0 151.1L159.5 151.1L158.5 151.8C157.4 152.6 156.5 153.9 154.7 157.3C150.3 165.4 144.1 173.9 138.2 179.8C132.0 186.0 131.4 187.1 134.7 186.3zM35.3 143.2C36.6 143.1 37.7 142.9 37.7 142.8C37.8 142.6 37.0 139.2 35.9 135.3C33.4 126.6 31.9 118.5 31.0 108.6C30.7 104.7 30.5 104.2 29.6 103.8C29.0 103.5 10.6 103.5 8.9 103.8C7.1 104.1 6.9 105.2 7.6 110.6C8.8 119.6 11.3 129.0 14.9 137.6C16.9 142.5 17.5 143.2 19.4 143.4C20.9 143.6 32.8 143.5 35.3 143.2zM95.1 143.3C96.6 142.5 96.6 142.9 96.4 129.2C96.4 122.5 96.3 114.3 96.3 111.0C96.2 104.7 96.2 104.5 95.2 103.9C94.6 103.5 74.3 103.6 73.3 104.0C71.6 104.7 71.7 106.2 75.1 132.0C76.5 143.2 76.5 143.1 78.8 143.4C80.9 143.8 94.3 143.7 95.1 143.3zM122.6 143.1C123.7 142.5 123.9 141.5 124.9 134.8C127.1 120.1 128.4 106.4 127.7 105.0C127.1 103.7 127.4 103.7 115.9 103.7C104.5 103.7 104.7 103.7 104.0 104.9C103.6 105.8 103.5 139.7 103.9 141.4C104.4 143.5 104.9 143.6 114.6 143.6C121.5 143.5 121.9 143.5 122.6 143.1zM151.6 143.1C154.1 142.3 155.3 140.0 157.1 132.7C159.9 120.8 160.6 117.4 161.2 110.9C161.7 106.0 161.6 105.1 160.9 104.3L160.3 103.6L149.0 103.5C141.7 103.5 137.4 103.5 136.9 103.7C135.8 104.0 135.6 104.4 135.5 107.9C135.2 116.9 134.4 124.7 132.5 136.3C131.5 142.1 131.5 142.1 132.1 142.9C132.7 143.6 132.5 143.6 142.0 143.5C149.3 143.5 150.6 143.4 151.6 143.1zM181.8 143.0C183.1 142.4 183.7 141.5 185.3 137.7C189.2 128.6 191.9 118.5 192.8 109.4C193.1 105.6 193.0 104.9 192.2 104.2L191.6 103.7L181.6 103.7C168.7 103.7 169.8 103.1 169.1 110.0C168.1 118.9 167.1 124.4 165.1 131.4C164.4 133.8 163.5 136.9 163.1 138.2C161.5 143.7 161.5 143.7 173.2 143.5C180.3 143.4 181.0 143.4 181.8 143.0zM67.9 143.0C68.8 142.6 68.9 141.7 68.3 139.2C66.6 132.0 65.5 122.9 64.8 110.6C64.4 104.9 64.2 104.1 62.8 103.6C62.6 103.5 59.7 103.5 56.4 103.5C53.1 103.5 48.0 103.6 45.1 103.6L39.9 103.6L39.3 104.3C38.6 105.1 38.5 105.7 39.0 110.4C40.0 120.3 41.7 128.5 44.3 136.3C46.4 142.7 46.7 143.0 51.3 143.2C55.9 143.4 67.4 143.3 67.9 143.0zM29.8 95.4C30.8 94.9 30.9 94.6 31.2 90.5C32.0 81.7 32.8 77.1 34.8 69.7C35.5 67.4 36.4 63.8 37.0 61.6C37.6 59.5 38.1 57.5 38.1 57.1C38.1 56.0 37.4 55.9 30.4 56.0C27.1 56.0 23.2 55.9 22.0 55.8C18.3 55.6 17.6 56.0 15.9 59.8C11.5 69.3 8.7 79.2 7.5 89.8C6.9 94.5 7.0 95.0 8.3 95.6C9.4 96.1 28.9 95.9 29.8 95.4zM63.3 95.2C64.6 94.4 64.7 94.1 64.9 90.5C65.1 85.3 65.2 83.9 65.5 81.3C66.1 76.8 67.1 69.4 67.9 63.8C68.8 58.0 68.9 57.4 68.6 56.8C68.2 56.0 67.0 55.9 57.8 55.9C47.7 55.9 47.7 56.0 46.5 57.6C45.6 59.1 39.8 83.2 39.4 87.3C38.8 93.2 39.1 95.5 40.4 95.8C40.7 95.8 45.7 95.8 51.5 95.8L62.1 95.8L63.3 95.2zM95.4 95.4C95.8 95.2 96.2 94.8 96.3 94.4C96.6 93.7 96.6 78.9 96.3 64.8L96.2 56.8L95.6 56.2L95.0 55.6L86.9 55.6C75.8 55.5 76.9 54.7 75.3 64.1C73.6 74.3 73.1 78.1 72.9 83.8C72.8 85.3 72.7 86.9 72.7 87.4C72.1 93.2 72.3 95.1 73.7 95.7C74.6 96.1 94.7 95.8 95.4 95.4zM125.8 95.7C126.5 95.6 127.0 95.3 127.4 95.0L128.0 94.4L128.0 90.2C128.1 85.5 128.2 86.7 125.2 66.5C125.0 64.5 124.5 61.7 124.3 60.2C123.6 55.5 124.0 55.7 115.5 55.7C105.0 55.8 104.3 55.9 103.9 58.1C103.8 58.6 103.7 66.8 103.7 76.4C103.8 97.1 103.6 95.4 106.4 95.7C108.4 95.9 124.6 95.9 125.8 95.7zM156.8 95.7C162.2 95.3 162.4 94.7 160.9 85.7C158.8 73.2 158.1 70.3 155.6 62.7C153.8 57.3 153.4 56.6 152.1 56.0C150.8 55.5 132.8 55.6 132.1 56.1C131.3 56.7 131.3 57.4 132.3 62.7C133.5 69.9 134.5 78.3 135.2 88.3C135.7 95.6 135.7 95.4 138.0 95.7C139.7 95.9 153.9 95.9 156.8 95.7zM191.7 95.6C193.1 95.0 193.2 94.4 192.6 89.1C192.0 83.0 191.5 80.9 186.7 66.1C184.4 59.1 183.8 57.8 182.7 56.9C181.4 56.0 180.9 55.9 168.7 55.6L163.3 55.5L162.7 56.0C161.8 56.7 161.9 57.4 163.5 62.0C166.1 69.8 167.4 76.2 169.0 88.3C169.9 95.2 170.0 95.5 172.1 95.8C174.2 96.0 191.0 95.9 191.7 95.6zM62.9 48.1C71.6 47.9 70.8 48.5 73.1 41.0C75.5 33.1 78.3 26.2 82.3 18.1C85.4 11.7 85.9 10.3 85.4 9.8C84.9 9.3 85.1 9.2 79.4 13.5C68.4 21.6 59.9 31.5 52.8 44.1C50.9 47.5 51.4 48.4 55.1 48.2C55.9 48.2 59.3 48.1 62.9 48.1zM41.9 47.5C42.9 46.9 43.3 46.3 45.1 43.0C50.1 33.7 56.6 24.8 62.8 18.6C65.1 16.3 66.5 14.4 66.5 13.5C66.5 13.0 63.5 13.7 61.9 14.6C61.0 15.1 58.4 16.5 56.2 17.8C43.7 24.7 35.7 31.2 27.7 41.0C23.8 45.8 23.2 47.0 24.8 47.6C26.2 48.1 26.4 48.1 34.0 48.1L40.9 48.1L41.9 47.5zM95.2 47.8C96.4 47.2 96.4 47.3 96.4 35.0C96.4 28.9 96.5 21.3 96.5 18.2L96.6 12.6L95.9 11.6L95.3 10.7L94.3 11.7C92.0 13.9 85.2 29.0 81.4 40.4C79.0 47.5 79.1 47.8 83.1 48.0C88.1 48.2 94.5 48.1 95.2 47.8zM147.4 47.8C148.8 47.1 148.6 46.2 146.3 42.3C138.7 29.6 131.0 21.0 120.5 13.4C118.9 12.2 117.2 10.9 116.6 10.4C115.3 9.4 114.9 9.5 114.9 11.2C114.9 12.2 115.2 12.7 116.7 15.8C118.4 19.4 119.8 22.8 125.2 37.3C128.6 46.3 129.0 47.1 130.5 47.8C131.8 48.3 146.3 48.4 147.4 47.8zM119.8 47.7C121.1 47.2 121.1 46.2 119.3 40.8C114.8 27.4 106.3 9.5 104.7 10.0C104.4 10.1 104.1 10.2 104.1 10.3C104.0 10.3 103.9 18.5 103.9 28.3C103.8 48.3 103.7 46.9 105.2 47.7C105.8 48.0 118.9 48.1 119.8 47.7zM175.1 47.5L176.4 47.3L175.8 45.9C173.6 41.0 164.4 31.2 156.1 25.0C148.0 18.9 134.7 12.0 133.5 13.2C133.1 13.7 134.4 15.5 137.6 18.7C145.1 26.3 150.2 33.3 155.5 43.3C158.2 48.3 157.3 48.0 166.6 47.9C171.3 47.8 174.3 47.7 175.1 47.5z"/></svg></a>
+<div>
+<a class="logo" href="#home" aria-label="Sky Gommeren, home" data-letters>Sky Gommeren</a>
+<p class="role" data-letters>Cinematographer, Gaffer</p>
+</div>
 </header>
-</div>
+<button class="menu-btn" id="menuOpen" type="button" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><i></i><i></i><i></i></button>
 
-<style>
-.hero{aspect-ratio:3/2;width:82%;margin-right:auto;border-radius:4px;background:radial-gradient(120% 90% at 70% 30%,#2b2823,#121110 70%)}
-@media(max-width:800px){.hero{width:100%}}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero .cap{position:absolute;inset:auto 0 0 0;padding:clamp(20px,4vw,52px);padding-top:120px;background:linear-gradient(transparent,rgba(0,0,0,.72));text-shadow:0 2px 14px rgba(0,0,0,.4)}
-.hero p{margin:0 0 6px;font-size:16px;font-weight:500;color:#fff}
-.hero h1{margin:0;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(48px,8.5vw,104px);font-weight:400;line-height:1;color:#fff}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid #fff;border-radius:999px;font-weight:500;color:#fff}
-.btn:hover{background:#fff;color:#0c0c0c}
-.hero .ph{position:absolute;top:20px;right:20px}
-</style>
-<main id="main">
-<div class="wrap" id="top">
-<div class="hero-row">
-<section class="frame hero" aria-label="Sky Gommeren on set">
-<img class="hero-img" src="images/hero.jpg" alt="Sky Gommeren looking through a cinema camera, in grainy black and white" fetchpriority="high">
+<main id="home" hidden>
+<section class="hero" aria-label="Sections">
+<div class="back" id="back">
+<div class="pics" id="pics"></div>
+<div class="shade"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="list" id="list"></div>
+<p class="cap" id="cap"></p>
 </section>
-<div class="hero-side">
-<h1><span class="hs-sky">Sky</span><br>Gommeren</h1>
-<p class="hs-role">Cinematographer, Gaffer</p>
-<p class="hs-meta">Los Angeles · San Francisco</p>
-<p class="hs-bio">Sky Gommeren is a filmmaker based in Los Angeles. Originally from Delaware, he made his way west by way of Palo Alto before settling in LA.</p>
-<p class="hs-bio">He often works as a director of photography and has shot ambitious short films, music videos, documentaries and commercials that together have drawn more than 250,000 views. He also writes and directs experimental films.</p>
-</div>
-</div>
-</div>
-
-<style>
-.sec{padding-top:clamp(64px,9vw,112px)}
-.sec h2{margin:0 0 28px;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(32px,4.5vw,46px);font-weight:400;line-height:1.05}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:40px 28px}
-.grid.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{display:flex;flex-direction:column;gap:14px}
-.card .frame{aspect-ratio:16/9;border-radius:3px;transition:transform .3s}
-.card:hover .frame{transform:scale(1.015)}
-.card .ttl{font-family:"DM Serif Display",Georgia,serif;font-size:23px;font-weight:400;line-height:1.2}
-.card .meta{font-size:14px;color:var(--dim);margin-top:4px}
-.tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:#e8e6e1;color:#0c0c0c}
-.play{position:absolute;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:#fff;opacity:.8}
-.card:hover .play{opacity:1;background:rgba(255,255,255,.08)}
-.card .ph{position:absolute;bottom:10px;right:12px;font-size:12px}
-.yt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.has .ph{display:none}.has .play{background:rgba(0,0,0,.35)}
-</style>
-<div class="wrap">
-<section class="sec" id="cinematography"><h2>Cinematography</h2><div class="grid" id="cine"></div></section>
-<section class="sec" id="directing"><h2>Directing</h2><div class="grid three" id="dir"></div></section>
-</div>
-
-<style>
-.more-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:24px}
-.more-head h2{font-size:clamp(30px,4vw,40px);margin:0}
-.more-head span{font-size:14px;color:var(--dim)}
-#cols,#dcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px 24px}
-.col{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.col .cv{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#161615}
-.col .cv img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.col:hover .cv img{transform:scale(1.03)}
-.col .cnt{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff}
-.col h3{margin:0;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;line-height:1.1}
-.col span.y{font-size:14px;color:var(--dim);margin-top:-6px}
-.col:focus-visible{outline:2px solid #fff;outline-offset:4px}
-dialog{border:0;padding:0 0 24px;background:transparent;width:96vw;max-width:1400px;max-height:94vh;overflow-y:auto;scrollbar-width:thin}
-dialog::backdrop{background:rgba(0,0,0,.92)}
-#lbimg{display:block;max-width:100%;max-height:80vh;width:auto;height:auto;margin:auto}
-.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:20px;padding:0 4px}
-.lb-grid button{padding:0;border:2px solid transparent;border-radius:3px;background:#161615;aspect-ratio:1;overflow:hidden;cursor:pointer}
-.lb-grid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.6;transition:opacity .2s}
-.lb-grid button:hover img,.lb-grid button.on img{opacity:1}
-.lb-grid button.on{border-color:#fff}
-.lb-grid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.lb-bar{display:flex;justify-content:center;gap:12px;margin-top:10px}
-.lb-bar button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid #555;border-radius:999px;background:#0c0c0c;color:#e8e6e1;font:inherit;cursor:pointer}
-.lb-bar button:hover{border-color:#fff}
-.lb-x{position:fixed;top:16px;left:16px;z-index:2;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #555;border-radius:50%;background:rgba(12,12,12,.85);color:#e8e6e1;cursor:pointer}
-.lb-x:hover{border-color:#fff;color:#fff}
-.lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
-</style>
-<div class="wrap">
-<section class="sec" id="drawings">
-<div class="more-head"><h2>Drawings</h2><span>Collections</span></div>
-<div id="dcols"></div>
-</section>
-<section class="sec" id="photography">
-<div class="more-head"><h2>Photography</h2><span>Collections</span></div>
-<div id="cols"></div>
-</section>
-</div>
-</main>
-<section id="project" class="wrap" hidden aria-live="polite"></section>
-<dialog id="lb" aria-label="Image viewer"><button type="button" id="lbclose" class="lb-x" aria-label="Close viewer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><img id="lbimg" alt=""><div class="lb-bar"><button type="button" id="lbprev" aria-label="Previous image">←</button><button type="button" id="lbnext" aria-label="Next image">→</button></div><div class="lb-grid" id="lbgrid"></div></dialog>
-
-<style>
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 64px;align-items:start}
-.about .frame{aspect-ratio:4/5;border-radius:3px;max-width:420px}
-.about-img{width:100%;height:100%;object-fit:cover;object-position:45% 78%}
-.about p{font-size:clamp(17px,1.6vw,20px);line-height:1.6;margin:0 0 28px;max-width:60ch;color:#d9d6cf}
-.contact{display:grid;gap:2px;font-size:16px}
-.contact a,.contact span{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.contact b{font-weight:500;color:var(--dim)}
-footer{padding:80px 0 48px;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-</style>
-<div class="wrap">
-<section class="sec" id="about">
-<h2>About</h2>
-<div class="about">
+<section class="about" id="about">
+<img src="images/home/bw.jpg" alt="Sky Gommeren beside a cinema camera, in grainy black and white">
 <div>
 <p>Sky Gommeren is a filmmaker based in Los Angeles. Originally from Delaware, he made his way west by way of Palo Alto before settling in LA.</p>
-<p>He works as a director of photography and gaffer on short films and music videos, and also writes and directs his own short films. When he's not on set, you'll find him playing soccer, drawing, or backpacking in the wilderness.</p>
-<div class="contact">
-<a href="mailto:skyler.gommeren@gmail.com"><b>Email</b>skyler.gommeren@gmail.com</a>
-<a href="https://www.instagram.com/skygommeren/"><b>Instagram</b>@skygommeren</a>
-<a href="https://www.linkedin.com/in/skylergommeren/"><b>LinkedIn</b>skylergommeren</a>
-<span><b>Based in</b>Los Angeles, CA</span>
-</div>
-</div>
-<div class="frame"><img class="about-img" src="images/about.jpg" alt="Sky Gommeren holding a cinema camera rig on a boardwalk above open grassland" loading="lazy"></div>
+<p>He often works as a director of photography and has shot ambitious short films, music videos, documentaries and commercials that together have drawn more than 250,000 views. He also writes and directs experimental films.</p>
 </div>
 </section>
-<section class="sign-off" aria-label="Contact">
-<p class="so-lbl">for work and inquiries</p>
-<a class="so-mail" href="mailto:skyler.gommeren@gmail.com">skyler.gommeren@gmail.com</a>
-<p class="so-links"><a href="https://www.instagram.com/skygommeren/">instagram</a> · <a href="https://www.linkedin.com/in/skylergommeren/">linkedin</a></p>
-<p class="so-name">Sky Gommeren</p>
-<p class="so-small">© 2026 · Los Angeles</p>
-</section>
+</main>
+
+<main id="page" tabindex="-1" hidden></main>
+
+<div class="veil" id="veil" hidden></div>
+<div class="side" id="side" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<button class="x" id="menuClose" type="button" aria-label="Close menu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3l24 24M27 3L3 27" stroke="currentColor" stroke-width="4"/></svg></button>
+<nav aria-label="Main" id="nav"></nav>
+<p class="links"><a class="mail" href="mailto:skyler.gommeren@gmail.com">skyler.gommeren@gmail.com</a><a href="https://www.instagram.com/skygommeren/">Instagram</a><a href="https://www.linkedin.com/in/skylergommeren/">LinkedIn</a></p>
 </div>
 
-<style>
-:root{color-scheme:dark;--bg:#111111;--ink:#dcdcd8;--dim:#8a8a85;--line:#2a2a29;--tile:#1c1c1b}
-body{font:15px/1.6 "Courier Prime","Courier New",monospace}
-a:hover{color:var(--ink);opacity:.65}
-.logo,.hero h1,.sec h2,.card .ttl,.col h3,.more-head h2{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
-.logo{font-size:18px;letter-spacing:.1em}
-nav{font-size:14px;gap:8px 28px}
-nav .m{color:var(--ink)}
-.hero{background:var(--tile)}
-.hero h1{font-size:clamp(32px,6vw,80px);line-height:1.05}
-.hero p{font-family:"Courier Prime",monospace;font-weight:400;font-size:15px}
-.hero .cap{background:linear-gradient(transparent,rgba(15,20,14,.6))}
-.sec h2{font-size:clamp(22px,2.8vw,32px);margin-bottom:32px}
-.more-head h2{font-size:clamp(22px,2.8vw,32px)}
-.more-head{border-top-color:var(--line)}
-.card .ttl{font-size:17px;line-height:1.35}
-.card .ttl span{font-family:"Courier Prime",monospace;text-transform:none;letter-spacing:0;font-size:14px;color:var(--dim)!important}
-.card .meta,.col span.y,.more-head span{font-size:13px;color:var(--dim)}
-.card .frame,.col .cv,.about .frame{border-radius:0}
-.tag{background:var(--bg);color:var(--ink);border-radius:0;font-family:"Courier Prime",monospace;font-weight:400}
-.col .cv{background:var(--tile)}
-.col h3{font-size:17px}
-.col .cnt{border-radius:0;background:rgba(17,17,17,.85);color:var(--ink);font-weight:400}
-.col:focus-visible,.lb-grid button:focus-visible{outline-color:var(--ink)}
-.frame .ph{color:var(--dim)}
-.about p{color:var(--ink);font-size:16px;line-height:1.7}
-.contact a,.contact span{border-bottom-color:var(--line)}
-.contact b{font-weight:400;color:var(--dim)}
-footer{color:var(--dim);font-size:13px}
-dialog::backdrop{background:rgba(17,17,17,.97)}
-.lb-grid button{background:var(--tile);border-radius:0}
-.lb-grid button.on{border-color:var(--ink)}
-.lb-bar button,.lb-x{background:var(--bg);color:var(--ink);border-color:var(--ink)}
-.lb-bar button:hover,.lb-x:hover{background:var(--ink);color:var(--bg);opacity:1}
-.lb-bar button{font-family:"Courier Prime",monospace}
+<dialog id="viewer" aria-label="Photo viewer">
+<img id="vimg" alt="">
+<button class="x" id="vclose" type="button" aria-label="Close viewer"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3l24 24M27 3L3 27" stroke="currentColor" stroke-width="4"/></svg></button>
+<div class="vbar"><button id="vprev" type="button" aria-label="Previous image">←</button><span id="vcount" aria-live="polite"></span><button id="vnext" type="button" aria-label="Next image">→</button></div>
+</dialog>
 
-.hero-row{display:flex;flex-wrap:wrap;gap:32px clamp(24px,4vw,56px);align-items:flex-start}
-.hero{flex:1 1 560px;width:auto;margin:0;aspect-ratio:3/2;background:#000}
-.hero-side{flex:0 1 320px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0}
-.hero-side h1{margin:0;font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(26px,2.6vw,38px);line-height:1.15}
-.hs-role{margin:0;font-family:Archivo,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-.hs-meta{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
-@media(max-width:800px){.hero-side{flex-basis:100%;padding:8px 0 0}}
-.lbl{display:inline-block;font-family:"Courier Prime",monospace;font-size:14px;text-transform:lowercase;color:var(--dim);padding:6px 0;transition:color .2s}
-a:hover .lbl,.lbl:hover{color:var(--ink);opacity:1}
-.card .frame{aspect-ratio:2/1}
-.card .lbl{margin-top:2px}
-.sign-off{text-align:center;padding:clamp(96px,14vw,180px) 0 48px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.so-lbl,.so-links,.so-small{margin:0;font-size:14px;color:var(--dim)}
-.so-links a{color:var(--dim)}.so-links a:hover{color:var(--ink)}
-.so-mail{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(18px,3.6vw,46px);line-height:1.2;overflow-wrap:anywhere;padding:6px 0}
-.so-name{margin:clamp(64px,9vw,120px) 0 0;font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(28px,5vw,64px);line-height:1}
-#project{padding-top:8px;padding-bottom:40px}
-.pv-head{text-align:center;margin:28px 0 36px}
-.pv-head h1{margin:0;font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(26px,4.5vw,56px);line-height:1.1}
-.pv-artist{margin:10px 0 0;font-size:16px}
-.pv-meta{margin:6px 0 0;font-size:14px;color:var(--dim)}
-.pv-video{position:relative;aspect-ratio:16/9;background:var(--tile)}
-.pv-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pv-yt{text-align:center;margin:10px 0 0}
-.pv-stills{margin-top:72px}
-.pv-stills h2{margin:0 0 20px;font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.07em;font-size:16px;text-align:center}
-.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.pv-grid .frame{aspect-ratio:2.39/1}
-.pv-next{display:flex;flex-direction:column;align-items:center;gap:6px;margin:96px 0 0;text-align:center}
-.pv-next-t{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:500;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(20px,3vw,34px)}
-</style>
-<style>
-:root{--bg:#1a1a1a;--ink:#e2e2e0;--dim:#8f8f8c;--line:#2e2e2d;--tile:#232322;--sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
-body,button,.lbl,.hero p,.hs-meta,.tag,.col .cnt,.lb-bar button,.card .ttl span,.so-lbl,.so-links,.so-small,.pv-meta,.pv-artist{font-family:var(--sans)}
-body{font-size:16px;line-height:1.5;letter-spacing:-.005em}
-.logo,.hero h1,.sec h2,.card .ttl,.col h3,.more-head h2,.hero-side h1,.hs-role,.so-mail,.so-name,.pv-head h1,.pv-stills h2,.pv-next-t{font-family:var(--sans);font-stretch:normal;text-transform:none;letter-spacing:-.03em;font-weight:600}
-header{padding-block:18px}
-.logo{font-size:15px;letter-spacing:-.01em}
-nav{font-size:15px;font-weight:500;gap:6px 22px}
-nav a{padding:6px 0}
-.hero-side h1{font-size:clamp(40px,4.2vw,62px);line-height:.95;letter-spacing:-.045em}
-.hs-sky{display:inline-block;font-size:1.65em;line-height:1;margin-bottom:.08em;letter-spacing:-.06em;margin-left:-.04em}
-.hs-role{font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
-.hs-meta{font-size:16px}
-.hs-bio+.hs-bio{margin-top:14px}
-.hs-bio{margin:14px 0 0;max-width:34ch;font-size:15px;line-height:1.55;color:var(--dim);letter-spacing:-.005em}
-.sec h2,.more-head h2{font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.04em}
-#cinematography>h2,#directing>h2{border-top:1px solid var(--line);padding-top:28px}
-.card .ttl{font-size:20px;line-height:1.2;letter-spacing:-.02em}
-.card .meta,.col span.y,.more-head span{font-size:14px}
-.col h3{font-size:20px;letter-spacing:-.02em}
-.lbl{font-size:14px;text-transform:none;font-weight:500}
-.about p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;letter-spacing:-.015em}
-.contact,.contact a,.contact span{font-size:15px}
-.so-mail{font-size:clamp(26px,5vw,72px);letter-spacing:-.04em;line-height:1;text-transform:none}
-.so-name{font-size:clamp(56px,12vw,180px);letter-spacing:-.055em;line-height:.85;position:relative;padding-top:.12em}
-.so-name::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(6px,.9vw,12px);background:var(--ink)}
-.pv-head h1{font-size:clamp(36px,5.5vw,84px);line-height:.95;letter-spacing:-.045em}
-.pv-stills h2{font-size:18px;letter-spacing:-.02em}
-.pv-desc{max-width:62ch;margin:40px auto 0;font-size:17px;line-height:1.6;color:var(--ink);text-align:center}
-.pv-next-t{font-size:clamp(28px,4vw,52px);letter-spacing:-.04em}
-.tag,.col .cnt{font-weight:500}
-dialog::backdrop{background:rgba(26,26,26,.97)}
-.col .cnt{background:rgba(26,26,26,.85)}
-.pv-bts{columns:3 260px;column-gap:12px}
-.pv-bts button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:var(--tile);cursor:zoom-in;break-inside:avoid}
-.pv-bts img{display:block;width:100%;height:auto;transition:opacity .25s}
-
-.pv-bts button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
-a.card:hover,a.card:hover *,.col:hover,.col:hover *,.pv-bts button:hover img,a:has(img):hover{opacity:1}
-.card .yt[data-p="life-is-not-fair"]{transform:scale(1.05)}
-</style>
-<script>
-{
-const desc={"replace-me": "A noir detective music video for Lonnie, an artist with 80K+ monthly listeners. Shot in our apartment's dining area on rented gear.", "life-is-not-fair": "A hyperpop rap music video for J3Mob.", "mallory": "A short film produced by Kiki Films and Media Productions, following five cousins at a winter cabin.", "too-good-for-me": "A Fincher-inspired music video for Lonnie, an artist with 80K+ monthly listeners.", "carbon-is-a-human-cat": "A run-and-gun music video for J3Mob, shot around Los Angeles.", "felo-de-se": "A CSUN short film about a group of kids whose ritual goes terribly wrong.", "cherry-blossom": "A music video for the indie rock band The Ionics, shot in Bakersfield.", "titan": "A sci-fi short film about a bounty hunter delivering an important package.", "before-it-all-ends": "An experimental short film following Guy, a man who inexplicably lives for 10,000 years, from the age of cavemen until he is the last human left on an Earth devastated by nuclear war."};
-const cine=[
-['Replace Me','Lonnie','Music video','2026','rfGClhGrau0','','Director of Photography'],
-['Life Is Not Fair','J3Mob','Music video','2024','dxYhDeRsrP0','','Director of Photography'],
-['Mallory','','Short film','2026','1IlZ-ucJgG0','','Director of Photography'],
-['Too Good For Me','Lonnie','Music video','2026','AibpK73T4PI','','Director of Photography'],
-['Carbon is a Human Cat','J3Mob','Music video','2026','ZSXyGgDGVr4','','Director of Photography'],
-['Felo De Se','','Short film','2025','sQEKC1vuHJ8','','Director of Photography']
-];
-const dir=[
-['Before It All Ends','','Short film','2026','bAv40FTqUrA','In progress','Director'],
-['Titan','','Short film','2024','uS3PiGcjX74','','Director'],
-['Cherry Blossom','The Ionics','Music video','2026','-KTSIvZ-t2g','','Director & Director of Photography']
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const card=([t,a,k,y,id,tag,role])=>`<a class="card" href="#p-${slug(t)}">
-<div class="frame"><img class="yt" data-p="${slug(t)}" alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg">${tag?`<span class="tag">${esc(tag)}</span>`:''}<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span><span class="ph">Still coming</span></div>
-<div><div class="ttl">${esc(t)}${a?` — ${esc(a)}`:''}</div><div class="meta">${esc(k)} · ${esc(y)}${role?` · ${esc(role)}`:''}</div><span class="lbl">${tag?'view project':'watch film'} →</span></div></a>`;
-document.getElementById('cine').innerHTML=cine.map(card).join('');
-document.getElementById('dir').innerHTML=dir.map(card).join('');
-const bts={'life-is-not-fair':['bts-01','bts-02','bts-03','bts-04','bts-05','bts-06','bts-07','bts-08','bts-09'],'too-good-for-me':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'felo-de-se':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06', 'bts-07', 'bts-08'],'replace-me':['bts-01', 'bts-02', 'bts-03'],'before-it-all-ends':['bts-01', 'bts-02', 'bts-03', 'bts-04', 'bts-05', 'bts-06'],'mallory':['bts-04', 'bts-09', 'bts-02', 'bts-05', 'bts-12', 'bts-10', 'bts-07', 'bts-11', 'bts-08', 'bts-06']};
-const projects=[...cine.map(p=>[...p,'Cinematography']),...dir.map(p=>[...p,'Directing'])];
-const pv=document.getElementById('project'),mainEl=document.getElementById('main');
-const route=()=>{
-const h=location.hash.slice(1);
-const p=h.startsWith('p-')&&projects.find(x=>slug(x[0])===h.slice(2));
-if(!p){pv.hidden=true;mainEl.hidden=false;return;}
-const [t,a,k,y,id,tag,role,sec]=p;
-const yt='https://www.youtube.com/watch?v='+encodeURIComponent(id);
-const i=projects.indexOf(p),nx=projects[(i+1)%projects.length];
-pv.innerHTML=`<a class="lbl back" href="#${sec.toLowerCase()}">← back</a>
-<div class="pv-head"><h1>${esc(t)}${a?` — ${esc(a)}`:''}</h1><p class="pv-meta">${esc(k)} · ${esc(y)}${role?` · ${esc(role)}`:''}${tag?` · ${esc(tag)}`:''}</p></div>
-<div class="pv-video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="${esc(t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<p class="pv-yt"><a class="lbl" href="${yt}">watch on youtube →</a></p>
-${desc[slug(t)]?`<p class="pv-desc">${esc(desc[slug(t)])}</p>`:''}
-<section class="pv-stills" aria-label="Behind the scenes"><h2>${['felo-de-se','too-good-for-me'].includes(slug(t))?'Stills &amp; behind the scenes':bts[slug(t)]?'Behind the scenes':'Stills &amp; behind the scenes'}</h2>${bts[slug(t)]?`<div class="pv-bts">${bts[slug(t)].map((n,k)=>`<button type="button" class="bts-btn" data-k="${k}" aria-label="Open behind-the-scenes photo ${k+1}"><img src="images/projects/${slug(t)}/${n}-sm.jpg" alt="Behind the scenes on ${esc(t)}" loading="lazy"></button>`).join('')}</div>`:`<div class="pv-grid"><div class="frame"><span class="ph">still</span></div><div class="frame"><span class="ph">still</span></div><div class="frame"><span class="ph">bts</span></div></div>`}</section>
-<a class="pv-next" href="#p-${slug(nx[0])}"><span class="lbl">next project →</span><span class="pv-next-t">${esc(nx[0])}${nx[1]?` — ${esc(nx[1])}`:''}</span></a>`;
-mainEl.hidden=true;pv.hidden=false;window.scrollTo(0,0);
-};
-pv.addEventListener('click',e=>{const b=e.target.closest('.bts-btn');if(!b)return;const sl=location.hash.slice(3);open(bts[sl].map(n=>({src:`images/projects/${sl}/${n}.jpg`,alt:'Behind the scenes photo'})),+b.dataset.k)});
-addEventListener('hashchange',()=>{const was=!pv.hidden;route();if(was&&pv.hidden){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}});
-route();
-
-const dcols=[{"title": "Color Markers", "sub": "Marker & ink", "dir": "images/drawings", "items": ["camera-op", "hierophant", "seek", "riley", "aaron", "eye-study", "sketch-wall"]}, {"title": "Pencil", "sub": "Graphite sketchbooks", "dir": "images/drawings", "items": ["david", "creature-notes", "nosferatu-notes", "motorcycle", "guitarist", "armored-knight", "heavy-gunner", "skinned", "jet-strike", "mech", "heavy-mech", "seated-figure", "banjo", "sketch-page", "heads-page", "gunship", "delta-jet", "warbird", "armor", "logan", "pilot"]}, {"title": "Pen", "sub": "Ballpoint & fineliner", "dir": "images/drawings", "items": ["blue-pen", "tree-frog", "mike", "starfighter", "tank", "helicopters"], "cover": "images/drawings/blue-pen-cover.jpg"}];
-const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
-let cur=0,list=[];
-const cols=[
-{title:'Siskiyou',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/siskiyou',items:['roof-smoke', 'cabin-smoke', 'forest-rays', 'trail', 'creek-walk', 'rapids', 'waterfall', 'river', 'ferns', 'roof-close', 'cabin-wide', 'shelter', 'tent', 'lagoon', 'beach']},
-{title:'Space Guy',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/space-guy',pos:'48% 50%',items:['low-angle', 'ketchup', 'shadow-wall', 'window-fries', 'tongue', 'lean-1', 'lean-2', 'drinking', 'mirror']},
-{title:'China',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/china',items:['prayer-wheel', 'horse-fog', 'misty-hills', 'pinwheels', 'courtyard', 'market', 'sunlit-street', 'xiangqi', 'mirror', 'dog', 'night-buildings', 'shadow-wall']},
-{title:'Bingham Lake',year:'2025',camera:'Nikon Coolpix L5',dir:'images/photos/bingham-lake',items:['lake-reflection','water-portrait','figure-trees','sunset-ridge','mist-1','hikers','wildflowers','mist-2','figure-trees-wide','camp-dinner']},
-{title:'Subliminal',year:'2026',camera:'Nikon Coolpix L5',dir:'images/photos/subliminal',items:['light-trace','sunset-blur','dash-trails','motel-sign','blue-ghost','night-lights']}
-];
-const colCard=(c,ci,kind)=>`<button type="button" class="col" data-c="${ci}" aria-label="Open ${esc(c.title)} ${kind} collection, ${c.items.length} ${kind}s"><div class="cv"><img src="${c.cover||`${c.dir}/${c.items[0]}-sm.jpg`}" alt="" loading="lazy" style="object-position:${c.pos||'50% 50%'}"><span class="cnt">${c.items.length} ${kind}s</span></div><h3>${esc(c.title)}</h3><span class="y">${c.sub?esc(c.sub):esc(c.year)+(c.camera?` · ${esc(c.camera)}`:'')}</span></button>`;
-document.getElementById('cols').innerHTML=cols.map((c,ci)=>colCard(c,ci,'photo')).join('');
-document.getElementById('dcols').innerHTML=dcols.map((c,ci)=>colCard(c,ci,'drawing')).join('');
-const dcolLists=dcols.map(c=>c.items.map(n=>({src:`${c.dir}/${n}.jpg`,alt:`${c.title} drawing by Sky Gommeren`})));
-const colLists=cols.map(c=>c.items.map(n=>({src:`${c.dir}/${n}.jpg`,alt:`${c.title} photo by Sky Gommeren`})));
-const lbgrid=document.getElementById('lbgrid');
-const show=i=>{cur=(i+list.length)%list.length;lbimg.src=list[cur].src;lbimg.alt=list[cur].alt;lbgrid.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===cur));};
-const open=(l,i)=>{list=l;lbgrid.innerHTML=l.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Show image ${k+1}"><img src="${p.src.replace(/\.jpg$/,'-sm.jpg')}" alt="" loading="lazy"></button>`).join('');show(i);lb.scrollTop=0;try{lb.showModal()}catch(_){lb.setAttribute('open','')}};
-document.getElementById('cols').addEventListener('click',e=>{const b=e.target.closest('.col');if(b)open(colLists[+b.dataset.c],0)});
-document.getElementById('dcols').addEventListener('click',e=>{const b=e.target.closest('.col');if(b)open(dcolLists[+b.dataset.c],0)});
-lbgrid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.k);lb.scrollTo({top:0,behavior:'smooth'})});
-document.getElementById('lbprev').onclick=()=>show(cur-1);
-document.getElementById('lbnext').onclick=()=>show(cur+1);
-document.getElementById('lbclose').onclick=()=>lb.close();
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-for(const im of document.querySelectorAll('img.yt')){
-const fail=()=>{if(im.dataset.alt){im.src=im.dataset.alt;im.dataset.alt=''}else im.remove()};
-im.addEventListener('error',fail);
-im.addEventListener('load',()=>{if(im.naturalWidth<200)fail();else im.closest('.frame').classList.add('has')});
-}
-}
-</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
