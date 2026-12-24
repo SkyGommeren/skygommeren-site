@@ -32,7 +32,9 @@ const light = (el, from = 0, to = 0.35, long = 0.6) => {
 const rest = (root) => root.querySelectorAll('[style*="tube"]').forEach((s) => { s.style.animation = ''; });
 
 /* ---------- opening screen ---------- */
-let current = 0, opened = -1;
+// Phones and tablets start with the first section open. With a mouse, sections open on hover.
+const startOpen = matchMedia('(hover: none), (max-width: 760px)').matches ? 0 : -1;
+let current = 0, opened = startOpen;
 $('pics').innerHTML = sections.map((s, i) => `<img src="${s.img}" alt="" ${i ? '' : 'class="on"'} style="filter:${s.dim ? `brightness(${s.dim})` : 'none'}">`).join('') + '<img id="peek" alt="">';
 $('list').innerHTML = sections.map((s, i) => `<div class="group"><h2><button class="opt" type="button" data-i="${i}" aria-expanded="false" aria-controls="drop${i}" data-letters>${s.name}</button></h2>
 <div class="drop" id="drop${i}"><div><ul>${inSection(s.id).map((p) => `<li><a href="#p-${p.id}" data-p="${p.id}"><span>${esc(p.title)}</span></a></li>`).join('')}</ul></div></div></div>`).join('');
@@ -52,13 +54,39 @@ const peek = (p) => {
   pic.classList.add('on');
   caption([line(p), isFilm(p) ? p.role : p.kind]);
 };
+let busyUntil = 0;
+const openSection = (i) => {
+  busyUntil = performance.now() + 320;
+  current = i;
+  opened = i;
+  paint();
+  if (!calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = tube(0, 0.3); });
+};
+// Hover: while a list is sliding, wait, then look at where the mouse ended up if it has really moved.
+let spot = null, waiting = 0;
+const hover = () => {
+  waiting = 0;
+  if (!spot) return;
+  const left = busyUntil - performance.now();
+  if (left > 0) { waiting = setTimeout(hover, left); return; }
+  const o = document.elementFromPoint(spot[0], spot[1])?.closest('.opt');
+  spot = null;
+  if (o && +o.dataset.i !== opened) openSection(+o.dataset.i);
+};
+$('list').addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
+  spot = [e.clientX, e.clientY];
+  if (!waiting) hover();
+});
+$('list').addEventListener('pointerleave', () => { spot = null; });
 opts.forEach((o, i) => {
-  o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && opened < 0 && i !== current) { current = i; paint(); } });
-  o.addEventListener('click', () => {
-    current = i;
-    opened = opened === i ? -1 : i;
-    paint();
-    if (opened === i && !calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = tube(0, 0.3); });
+  let mouse = false;
+  o.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; });
+  o.addEventListener('click', (e) => {
+    const byMouse = mouse && e.detail > 0;
+    mouse = false;
+    if (opened !== i) openSection(i);
+    else if (!byMouse) { opened = -1; paint(); }
   });
 });
 $('list').querySelectorAll('.drop a').forEach((a) => {
@@ -75,6 +103,7 @@ const intro = () => {
   if (calm.matches) return;
   document.querySelectorAll('.top [data-letters], #home [data-letters]').forEach((el) => light(el, 0, 0.68, 1));
   const lines = $('menuOpen').children;
+  if (opened >= 0) groups[opened].querySelectorAll('li span').forEach((s) => { s.style.animation = tube(0, 0.68, 1); });
   const icon = tube(0, 0.68, 1);
   [...lines].forEach((l) => { l.style.animation = icon; });
   $('globe').firstElementChild.style.animation = tube(0, 0.68, 1);
@@ -167,7 +196,7 @@ addEventListener('hashchange', route);
 // Already home: the symbol and the name go back to the top and close any open list.
 document.querySelector('.top').addEventListener('click', (e) => {
   if (!e.target.closest('a') || home.hidden) return;
-  current = 0; opened = -1; paint();
+  current = 0; opened = startOpen; paint();
   scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
 });
 

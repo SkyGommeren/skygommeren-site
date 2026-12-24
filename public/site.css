@@ -33,7 +33,8 @@ main:focus{outline:0}
 .list h2{margin:0;font-size:inherit}
 .opt{display:block;padding:4px 0;text-align:left;font-size:clamp(46px,6.6vw,96px);line-height:.95;white-space:pre;opacity:.62}
 .opt.on{opacity:1}
-.drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+.opt span{pointer-events:none}
+.drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
 .open .drop{grid-template-rows:1fr;visibility:visible}
 .drop>div{overflow:hidden;min-height:0}
 .drop ul{list-style:none;margin:0;padding:2px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:800px;column-gap:32px}
@@ -94,6 +95,8 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 .vbar button{width:56px;height:48px;font-size:26px}
 .vbar span{min-width:5em;text-align:center}
 
+/* every list is two rows tall here, so a title never slides out from under the mouse */
+@media (min-width:761px){.drop ul{grid-template-columns:repeat(3,1fr);column-gap:20px;min-height:72px;align-content:start}}
 @media (max-width:760px){
 .list{margin-top:max(210px,calc(clamp(80px,20vh,170px) + 90px))}
 .cap{text-align:left}
