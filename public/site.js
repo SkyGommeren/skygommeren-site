@@ -203,7 +203,7 @@ const route = () => {
   shown = p || null;
   home.hidden = !!(s || p);
   page.hidden = !home.hidden;
-  document.title = (p ? p.title + ' — ' : s ? s.name + ' — ' : '') + 'Sky Gommeren' + (p || s ? '' : ' — Cinematographer, Gaffer');
+  document.title = (p ? p.title + ' — ' : s ? s.name + ' — ' : '') + 'Sky Gommeren' + (p || s ? '' : ' — Cinematographer');
   if (s || p) {
     page.innerHTML = p ? projectPage(p) : sectionPage(s);
     light(page.querySelector('h1'));

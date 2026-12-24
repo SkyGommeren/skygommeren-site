@@ -50,6 +50,7 @@ main:focus{outline:0}
 .about p{margin:0}
 .contact{padding:0 var(--pad) 90px}
 .contact h2{margin:0 0 6px;font-size:29px;line-height:1.2}
+.contact p{margin:0 0 18px;font-size:18px}
 .contact a{display:inline-block;padding:6px 0;font-family:var(--big);font-weight:400;letter-spacing:0;font-size:min(calc((100vw - 80px)/10.5),90px);line-height:.9}
 
 /* section and project pages */
