@@ -29,6 +29,14 @@ const light = (el, from = 0, to = 0.35, long = 0.6) => {
   void s.offsetWidth;
   s.style.animation = tube(from, to, long);
 };
+const soft = (el, name) => {
+  if (calm.matches) return;
+  if (!el.querySelector(':scope > .lit')) el.innerHTML = `<span class="lit">${el.innerHTML}</span>`;
+  const s = el.firstElementChild;
+  s.style.animation = 'none';
+  void s.offsetWidth;
+  s.style.animation = `${name} .5s ease-out`;
+};
 const rest = (root) => root.querySelectorAll('[style*="tube"]').forEach((s) => { s.style.animation = ''; });
 
 /* ---------- opening screen ---------- */
@@ -62,6 +70,7 @@ const openSection = (i) => {
   current = i;
   opened = i;
   paint();
+  soft(opts[i], 'wake');
   if (!calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = tube(0, 0.3); });
 };
 // Hover. Lists differ in height, so titles can slide under a mouse that is standing still.
@@ -97,6 +106,8 @@ $('list').addEventListener('pointerleave', () => { spot = null; });
 opts.forEach((o, i) => {
   let mouse = false;
   o.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; });
+  // Coming back to the section that is already open: flicker again, but not while things slide.
+  o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && opened === i && performance.now() > busyUntil + 500) soft(o, 'waver'); });
   o.addEventListener('click', (e) => {
     const byMouse = mouse && e.detail > 0;
     mouse = false;
