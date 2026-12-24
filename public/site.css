@@ -39,10 +39,13 @@ main:focus{outline:0}
 .drop ul{list-style:none;margin:0;padding:2px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:800px;column-gap:32px}
 .drop a{display:flex;align-items:center;min-height:28px;font-size:20px;line-height:1.2}
 .cap{position:relative;margin:auto 0 0;padding:24px var(--pad) 36px;text-align:right}
-.about{padding:110px var(--pad);display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center}
+.about{padding:110px var(--pad) 80px;display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center}
 .about img{flex:1.7 1 420px;aspect-ratio:3/2;object-fit:cover}
 .about div{flex:1 1 300px;display:grid;gap:20px;font-size:20px;line-height:1.45}
 .about p{margin:0}
+.contact{padding:0 var(--pad) 90px}
+.contact h2{margin:0 0 6px;font-size:30px;line-height:1.2}
+.contact a{display:inline-block;padding:6px 0;font-family:var(--big);font-weight:900;font-size:clamp(20px,6.5vw,84px);line-height:1.05}
 
 /* section and project pages */
 #page{padding:150px var(--pad) 110px;min-height:100vh}
