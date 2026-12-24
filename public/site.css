@@ -23,9 +23,9 @@ main:focus{outline:0}
 .globe svg{display:block;width:100%}
 .logo{display:block;padding-top:2px;font-size:29px;line-height:1.05}
 .role{margin:0;font-size:13px;line-height:1.3}
-/* the three lines span the same height as the name and the line under it */
-.menu-btn{position:fixed;z-index:5;top:28px;right:var(--pad);width:48px;height:48.75px;padding:5px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
-.menu-btn i{display:block;width:38.75px;height:4px;background:currentColor}
+/* the middle line sits at the center of the name and the line under it */
+.menu-btn{position:fixed;z-index:5;top:28.5px;right:var(--pad);width:48px;height:48px;padding:9.5px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.menu-btn i{display:block;width:31px;height:3px;background:currentColor}
 .menu-btn.dark{color:#0a0a0a}
 
 /* opening screen */
@@ -107,7 +107,7 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 @media (max-width:760px){
 .list{margin-top:clamp(130px,calc(100vh - 451px),280px)}.opt{padding:6px 0}
 .cap{text-align:left}
-.top{gap:12px}.globe{width:37.75px}.menu-btn{height:47.75px}.menu-btn i{width:37.75px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
+.top{gap:12px}.globe{width:37.75px}.menu-btn{top:28px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
 .row{flex-direction:column;gap:36px}.card{flex:none}
 .three{grid-template-columns:1fr}
 .more .three{grid-template-columns:1fr 1fr;gap:28px 14px}
