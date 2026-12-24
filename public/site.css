@@ -23,8 +23,9 @@ main:focus{outline:0}
 .globe svg{display:block;width:100%}
 .logo{display:block;padding-top:2px;font-size:29px;line-height:1.05}
 .role{margin:0;font-size:13px;line-height:1.3}
-.menu-btn{position:fixed;z-index:5;top:18px;right:var(--pad);width:48px;height:48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px}
-.menu-btn i{display:block;width:24px;height:3px;background:currentColor}
+/* the three lines span the same height as the name and the line under it */
+.menu-btn{position:fixed;z-index:5;top:28px;right:var(--pad);width:48px;height:48.75px;padding:5px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.menu-btn i{display:block;width:38.75px;height:4px;background:currentColor}
 .menu-btn.dark{color:#0a0a0a}
 
 /* opening screen */
@@ -87,7 +88,7 @@ h1{margin:0 0 44px;font-size:min(calc((100vw - 80px)/7.3),144px);line-height:.76
 
 /* sidebar */
 .veil{position:fixed;z-index:6;inset:0;background:rgba(0,0,0,.6)}
-.side{position:fixed;z-index:7;top:0;right:0;bottom:0;width:min(100%,480px);padding:18px var(--pad) 40px;overflow-y:auto;background:#0f100e;animation:slide .38s cubic-bezier(.2,.8,.2,1)}
+.side{position:fixed;z-index:7;top:0;right:0;bottom:0;width:min(100%,480px);padding:28px var(--pad) 40px;overflow-y:auto;background:#0f100e;animation:slide .38s cubic-bezier(.2,.8,.2,1)}
 .x{display:flex;align-items:center;justify-content:flex-end;width:48px;height:48px;margin:0 0 40px auto}
 .side nav a{display:block;padding:5px 0;font-size:min(calc((100vw - 80px)/7.3),54px);line-height:.82}
 .links{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:0 28px}
@@ -106,7 +107,7 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 @media (max-width:760px){
 .list{margin-top:clamp(130px,calc(100vh - 451px),280px)}.opt{padding:6px 0}
 .cap{text-align:left}
-.top{gap:12px}.globe{width:37.75px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
+.top{gap:12px}.globe{width:37.75px}.menu-btn{height:47.75px}.menu-btn i{width:37.75px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
 .row{flex-direction:column;gap:36px}.card{flex:none}
 .three{grid-template-columns:1fr}
 .more .three{grid-template-columns:1fr 1fr;gap:28px 14px}
@@ -128,3 +129,4 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 @keyframes tubeC{0%,5%{opacity:0}6%,22%{opacity:.3;color:#a5c48c;text-shadow:0 0 .5em #6d9a55}23%,30%{opacity:.85;color:#a5c48c;text-shadow:0 0 .5em #6d9a55}31%,55%{opacity:.1}56%{opacity:1;color:#d6e8c8;text-shadow:0 0 .5em #6d9a55}100%{opacity:1}}
 .warm{animation:warmUp 1.6s linear both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:350px){:root{--pad:24px}.menu-btn i{width:24px}}
