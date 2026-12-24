@@ -54,28 +54,43 @@ const peek = (p) => {
   pic.classList.add('on');
   caption([line(p), isFilm(p) ? p.role : p.kind]);
 };
-let busyUntil = 0;
+let busyUntil = 0, before = [], still = null;
 const openSection = (i) => {
   busyUntil = performance.now() + 320;
+  before = opts.map((o) => o.getBoundingClientRect());
+  still = null;
   current = i;
   opened = i;
   paint();
   if (!calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = tube(0, 0.3); });
 };
-// Hover: while a list is sliding, wait, then look at where the mouse ended up if it has really moved.
+// Hover. Lists differ in height, so titles can slide under a mouse that is standing still.
+// While they slide, go by where the titles were when the mouse set off. Afterwards, a title that
+// slid under the mouse only opens once the mouse has clearly moved again.
 let spot = null, waiting = 0;
 const hover = () => {
   waiting = 0;
   if (!spot) return;
   const left = busyUntil - performance.now();
   if (left > 0) { waiting = setTimeout(hover, left); return; }
-  const o = document.elementFromPoint(spot[0], spot[1])?.closest('.opt');
+  const [x, y, sliding] = spot;
   spot = null;
-  if (o && +o.dataset.i !== opened) openSection(+o.dataset.i);
+  if (sliding) {
+    const i = before.findIndex((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+    if (i >= 0 && i !== opened) openSection(i);
+    still = [x, y];
+    return;
+  }
+  const o = document.elementFromPoint(x, y)?.closest('.opt');
+  if (!o || +o.dataset.i === opened) { still = null; return; }
+  if (still && Math.hypot(x - still[0], y - still[1]) < 24) return;
+  openSection(+o.dataset.i);
+  still = [x, y];
 };
 $('list').addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
-  spot = [e.clientX, e.clientY];
+  const sliding = performance.now() < busyUntil;
+  spot = [e.clientX, e.clientY, sliding];
   if (!waiting) hover();
 });
 $('list').addEventListener('pointerleave', () => { spot = null; });
