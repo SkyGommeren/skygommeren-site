@@ -105,7 +105,7 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 
 @media (min-width:761px){.list{padding-bottom:30px}.cap{position:absolute;right:0;bottom:0;pointer-events:none}.drop ul{grid-template-columns:repeat(3,1fr);column-gap:20px;align-content:start}}
 @media (max-width:760px){
-.list{margin-top:clamp(130px,calc(100vh - 451px),280px)}.opt{padding:6px 0}
+.list{margin-top:108px}.opt{padding:6px 0}
 .cap{text-align:left}
 .top{gap:12px}.globe{width:37.75px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
 .row{flex-direction:column;gap:36px}.card{flex:none}
