@@ -200,7 +200,7 @@ const projectPage = (p) => {
   if (!isFilm(p)) return `<article class="proj">${top}<p class="meta">${p.year ? p.year + ', ' : ''}${count(p)}<br><span>${esc(p.kind)}</span></p>${photos(p)}</article>${end}`;
   return `<article class="proj">${top}<p class="meta">${esc(line(p))}<br><span>${esc(p.role)}</span></p>
 <a class="video" href="${watch(p)}" data-yt="${esc(p.yt)}" aria-label="Play ${esc(p.title)}"><img src="${p.img}" alt="Frame from ${esc(p.title)}"><span class="go"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0v22l20-11z" fill="currentColor"/></svg>Play</span></a>
-<p class="yt"><a href="${watch(p)}">Watch on YouTube</a></p>
+<p class="yt"><a href="${watch(p)}" target="_blank" rel="noopener">Watch on YouTube</a></p>
 <p class="say">${esc(p.text)}</p>
 ${p.items.length ? `<section class="block"><h2>Behind the scenes</h2>${photos(p)}</section>` : ''}</article>${end}`;
 };
