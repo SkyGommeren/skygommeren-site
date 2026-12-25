@@ -71,7 +71,7 @@ const openSection = (i) => {
   opened = i;
   paint();
   soft(opts[i], 'wake');
-  if (!calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = `settle .55s ease-out ${rnd(0, 0.08).toFixed(2)}s both`; });
+  if (!calm.matches) groups[i].querySelectorAll('li span').forEach((s) => { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = `settle .58s linear ${rnd(0, 0.16).toFixed(2)}s both`; });
 };
 // Hover. Lists differ in height, so titles can slide under a mouse that is standing still.
 // While they slide, go by where the titles were when the mouse set off. Afterwards, a title that
