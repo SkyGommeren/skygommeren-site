@@ -16,7 +16,7 @@ const isFilm = (p) => p.sec === 'cinematography' || p.sec === 'directing';
 const count = (p) => p.items.length + (p.sec === 'drawings' ? ' drawings' : ' photos');
 const line = (p) => isFilm(p)
   ? `${p.artist ? p.artist + '. ' : ''}${p.kind}${p.year ? ', ' + p.year : ''}${p.tag ? '. ' + p.tag : ''}`
-  : p.sec === 'photography' ? `${p.year}, ${count(p)}` : count(p);
+  : p.sec === 'photography' && p.year ? `${p.year}, ${count(p)}` : count(p);
 
 /* ---------- lines that flicker on, each line as one piece ---------- */
 const rnd = (a, b) => a + Math.random() * (b - a);
