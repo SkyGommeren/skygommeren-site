@@ -8,8 +8,8 @@ const home = $('home'), page = $('page');
 const sections = [
   { id: 'cinematography', name: 'Cinematography', img: 'images/frames/life.jpg', cap: ['Life Is Not Fair, J3Mob', 'Director of Photography'] },
   { id: 'directing', name: 'Directing', img: 'images/frames/before.jpg', cap: ['Before It All Ends', 'Director'] },
-  { id: 'drawings', name: 'Drawings', img: 'images/home/sketchwall.jpg', dim: 0.45, cap: ['Marker, pencil and pen', '34 drawings'] },
-  { id: 'photography', name: 'Photography', img: 'images/home/forest.jpg', cap: ['Siskiyou, 2026', 'Nikon Coolpix L5'] }
+  { id: 'photography', name: 'Photography', img: 'images/home/forest.jpg', cap: ['Siskiyou, 2026', 'Nikon Coolpix L5'] },
+  { id: 'drawings', name: 'Drawings', img: 'images/home/sketchwall.jpg', dim: 0.45, cap: ['Marker, pencil and pen', '34 drawings'] }
 ];
 const inSection = (id) => projects.filter((p) => p.sec === id);
 const isFilm = (p) => p.sec === 'cinematography' || p.sec === 'directing';
@@ -76,7 +76,7 @@ const openSection = (i) => {
 // Hover. Lists differ in height, so titles can slide under a mouse that is standing still.
 // While they slide, go by where the titles were when the mouse set off. Afterwards, a title that
 // slid under the mouse only opens once the mouse has clearly moved again.
-let spot = null, waiting = 0;
+let spot = null, waiting = 0, aim = null;
 const hover = () => {
   waiting = 0;
   if (!spot) return;
@@ -88,6 +88,7 @@ const hover = () => {
     const i = before.findIndex((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
     if (i >= 0 && i !== opened) openSection(i);
     still = [x, y];
+    aim = [x, y];
     return;
   }
   const o = document.elementFromPoint(x, y)?.closest('.opt');
@@ -95,6 +96,7 @@ const hover = () => {
   if (still && Math.hypot(x - still[0], y - still[1]) < 24) return;
   openSection(+o.dataset.i);
   still = [x, y];
+  aim = [x, y];
 };
 $('list').addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
@@ -103,6 +105,20 @@ $('list').addEventListener('pointermove', (e) => {
   if (!waiting) hover();
 });
 $('list').addEventListener('pointerleave', () => { spot = null; });
+// A title can slide away as its list opens, leaving a project name or another title under a mouse
+// that has not really moved. A click there still means the section that was just opened.
+$('list').addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  if (performance.now() < busyUntil) aim = [e.clientX, e.clientY];
+  else if (aim && Math.hypot(e.clientX - aim[0], e.clientY - aim[1]) > 8) aim = null;
+});
+$('list').addEventListener('click', (e) => {
+  if (!aim || !e.detail || opened < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  e.stopPropagation();
+  aim = null;
+  location.hash = sections[opened].id;
+}, true);
 opts.forEach((o, i) => {
   let mouse = false;
   o.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; });
@@ -111,8 +127,10 @@ opts.forEach((o, i) => {
   o.addEventListener('click', (e) => {
     const byMouse = mouse && e.detail > 0;
     mouse = false;
-    if (opened !== i) openSection(i);
-    else if (!byMouse) { opened = -1; paint(); }
+    // A mouse click goes to the section's page (hover already opened its list).
+    // With touch or keys, the first press opens the list and the second goes to the page.
+    if (byMouse || opened === i) location.hash = sections[i].id;
+    else openSection(i);
   });
 });
 $('list').querySelectorAll('.drop a').forEach((a) => {
