@@ -15,7 +15,7 @@ const inSection = (id) => projects.filter((p) => p.sec === id);
 const isFilm = (p) => p.sec === 'cinematography' || p.sec === 'directing';
 const count = (p) => p.items.length + (p.sec === 'drawings' ? ' drawings' : ' photos');
 const line = (p) => isFilm(p)
-  ? `${p.artist ? p.artist + '. ' : ''}${p.kind}, ${p.year}${p.tag ? '. ' + p.tag : ''}`
+  ? `${p.artist ? p.artist + '. ' : ''}${p.kind}${p.year ? ', ' + p.year : ''}${p.tag ? '. ' + p.tag : ''}`
   : p.sec === 'photography' ? `${p.year}, ${count(p)}` : count(p);
 
 /* ---------- lines that flicker on, each line as one piece ---------- */
@@ -173,7 +173,7 @@ const card = (p, r) => `<a class="card" href="#p-${p.id}" style="--r:${r}">${pic
 const row = (ps, rs) => `<div class="row">${ps.map((p, i) => card(p, rs[i])).join('')}</div>`;
 const layouts = {
   cinematography: (a) => row([a[0]], [2.42]) + row([a[1], a[2]], [1.76, 1.61]) + row(a.slice(3), a.slice(3).map(() => 1.78)),
-  directing: (a) => row([a[0]], [2.2]) + row(a.slice(1), [1.85, 1.75]),
+  directing: (a) => row([a[0]], [2.2]) + row(a.slice(1), a.slice(1).map(() => 1.78)),
   drawings: (a) => row(a, a.map(() => 0.8)),
   photography: (a) => row(a.slice(0, 2), [1.2, 1.2]) + row(a.slice(2), a.slice(2).map(() => 0.8))
 };
@@ -201,7 +201,7 @@ const projectPage = (p) => {
   return `<article class="proj">${top}<p class="meta">${esc(line(p))}<br><span>${esc(p.role)}</span></p>
 <a class="video" href="${watch(p)}" data-yt="${esc(p.yt)}" aria-label="Play ${esc(p.title)}"><img src="${p.img}" alt="Frame from ${esc(p.title)}"><span class="go"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M0 0v22l20-11z" fill="currentColor"/></svg>Play</span></a>
 <p class="yt"><a href="${watch(p)}" target="_blank" rel="noopener">Watch on YouTube</a></p>
-<p class="say">${esc(p.text)}</p>
+${p.text ? `<p class="say">${esc(p.text)}</p>` : ''}
 ${p.items.length ? `<section class="block"><h2>Behind the scenes</h2>${photos(p)}</section>` : ''}</article>${end}`;
 };
 
