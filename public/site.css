@@ -10,7 +10,6 @@ body{margin:0;background:var(--bg);color:var(--ink);letter-spacing:-.04em;font:4
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
-@media (hover:hover){a:hover,button:hover{color:var(--lime)}}
 :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 main:focus{outline:0}
 .big,.logo,.opt,.side nav a,h1,h2,.card b{font-family:var(--big);font-weight:400;text-transform:uppercase;letter-spacing:0}
@@ -42,7 +41,7 @@ main:focus{outline:0}
 .opt.on{opacity:1}
 .opt span{pointer-events:none}
 /* with a mouse: the letters stay white and a green glow sits behind the section being pointed at */
-@media (hover:hover){.opt:hover{color:inherit}.list:hover .open .opt{text-shadow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.72)}}
+@media (hover:hover){.list:hover .open .opt{text-shadow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.72)}}
 .drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
 .open .drop{grid-template-rows:1fr;visibility:visible}
 .drop>div{overflow:hidden;min-height:0}
@@ -80,7 +79,6 @@ h1{margin:0 0 44px;font-size:min(calc((100vw - 80px)/7.3),144px);line-height:.76
 .video img{width:100%;height:100%;object-fit:cover}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video .go{position:absolute;left:24px;bottom:20px;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 16px;background:var(--ink);color:#0a0a0a;font-family:var(--big);font-weight:400;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:0}
-@media (hover:hover){.video:hover .go{background:var(--lime)}}
 .yt{margin:8px 0 0;color:var(--dim);font-size:15px}
 .yt a{display:inline-flex;align-items:center;min-height:44px}
 .say{margin:16px 0 0;max-width:32em;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
@@ -135,3 +133,15 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 .warm{animation:warmUp 1.6s linear both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:350px){:root{--pad:24px}}
+
+/* Pointing at anything clickable with a mouse: a short flicker, then a soft green glow behind it.
+   Section titles on the opening screen have their own version, above. */
+@media (hover:hover){
+:root{--glow:0 0 .3em rgba(165,192,145,.4),0 0 .8em rgba(118,152,96,.95);--halo:0 0 5px rgba(165,192,145,.4),0 0 16px rgba(118,152,96,.8)}
+a:not(.card,.video,.globe):hover,button:not(.opt,.menu-btn,.x,.photos button):hover,.card:hover b{text-shadow:var(--glow);animation:hum .5s ease-out}
+.logo:hover,.contact>a:hover,.side nav a:hover,.card:hover b{--glow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.85)}
+.menu-btn:hover i,.card:hover img,.photos button:hover,.video:hover .go{box-shadow:var(--halo);animation:halo .5s ease-out}
+.globe:hover svg,.x:hover svg{filter:drop-shadow(0 0 3px rgba(165,192,145,.45)) drop-shadow(0 0 8px rgba(118,152,96,.9));animation:hum .5s ease-out}
+}
+@keyframes hum{0%{text-shadow:none}18%{opacity:.7}30%{opacity:.95}44%{opacity:.76;text-shadow:none}62%{opacity:1}74%{opacity:.88}}
+@keyframes halo{0%{box-shadow:none}20%{box-shadow:var(--halo)}34%{box-shadow:none}55%{box-shadow:var(--halo)}68%{box-shadow:0 0 6px rgba(118,152,96,.25)}}
