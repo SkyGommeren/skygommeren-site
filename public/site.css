@@ -12,6 +12,10 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 main:focus{outline:0}
+/* no blinking text cursor anywhere, and titles and labels can't be selected. The bio, descriptions and email still can. */
+body{caret-color:transparent}
+.logo,.role,h1,h2,.meta,.cap,.card,.vbar span{-webkit-user-select:none;user-select:none;cursor:default}
+a,button,.card,.card *{cursor:pointer}
 .big,.logo,.opt,.side nav a,h1,h2,.card b{font-family:var(--big);font-weight:400;text-transform:uppercase;letter-spacing:0}
 
 /* top of every page */
