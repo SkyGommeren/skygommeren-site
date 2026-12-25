@@ -56,6 +56,9 @@ main:focus{outline:0}
 .contact p{margin:0 0 18px;font-size:18px}
 .contact a{display:inline-block;padding:6px 0;font-family:var(--big);font-weight:400;letter-spacing:0;font-size:min(calc((100vw - 80px)/10.5),90px);line-height:.9}
 
+.contact .social{display:flex;flex-wrap:wrap;gap:0 28px;margin:14px 0 0}
+.contact .social a{padding:10px 0;font:400 18px/1.4 var(--text);letter-spacing:-.04em}
+
 /* section and project pages */
 #page{padding:150px var(--pad) 110px;min-height:100vh}
 h1{margin:0 0 44px;font-size:min(calc((100vw - 80px)/7.3),144px);line-height:.76;text-wrap:balance}
