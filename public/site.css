@@ -91,9 +91,8 @@ h1{margin:0 0 44px;font-size:min(calc((100vw - 80px)/7.3),144px);line-height:.76
 .photos::after{content:"";flex:1000 1 0}
 .photos button{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);background:#1a1a1a;cursor:zoom-in}
 .photos img{width:100%;height:100%;object-fit:cover}
-/* a series can ask for bigger photos (--tall), and single tall photos can fill the width on phones (.full) */
+/* a series can ask for bigger photos (--tall) */
 @media (min-width:1100px){.photos{--h:var(--tall,340px)}}
-@media (max-width:760px){.photos button.full{flex-basis:100%}}
 /* widescreen series: always two across, and never taller than the window */
 @media (min-width:761px){.photos.wide{display:grid;grid-template-columns:repeat(2,minmax(0,calc(78vh*1.778)))}.photos.wide::after{display:none}}
 .more{margin-top:120px;padding-top:40px;border-top:4px solid var(--ink)}
@@ -122,9 +121,8 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 .top{gap:12px}.globe{width:37.75px}.role{font-size:12px}.proj h1{font-size:min(calc((100vw - 80px)/5.2),60px)}
 .row{flex-direction:column;gap:36px}.card{flex:none}
 .three{grid-template-columns:1fr}
-.more .three{grid-template-columns:1fr 1fr;gap:28px 14px}
-.more .card:first-child:nth-last-child(odd){grid-column:1/-1}
-.photos{--h:190px;gap:8px}.photos::after{display:none}
+/* phones: one photo per row, always */
+.photos{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.photos::after{display:none}
 .video .go{left:0;bottom:0;font-size:25px}.more .card b{font-size:24px}
 .block{margin-top:64px}.more{margin-top:80px}
 #page{padding-top:130px;padding-bottom:80px}
