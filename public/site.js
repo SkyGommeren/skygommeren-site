@@ -190,7 +190,7 @@ const similar = (p) => {
   return [...same.slice(i + 1), ...same.slice(0, i)].slice(0, 3);
 };
 const moreTitle = (p) => p.sec === 'photography' ? 'More photo series' : p.sec === 'drawings' ? 'More drawings' : 'Similar projects';
-const photos = (p) => `<div class="photos${p.items.every((x) => x[1] > 1.5) ? ' wide' : ''}">${p.items.map(([n, r], k) => `<button type="button" data-k="${k}" style="--r:${r}" aria-label="Open image ${k + 1} of ${p.items.length}">${pic(`${p.dir}/${n}.jpg`, `${p.title}, image ${k + 1}`, `(max-width:760px) ${r > 1 ? 90 : 45}vw, ${r > 1 ? 34 : 20}vw`, '', p.sec === 'drawings')}</button>`).join('')}</div>`;
+const photos = (p) => `<div class="photos${p.items.every((x) => x[1] > 1.5) ? ' wide' : ''}"${p.tall ? ` style="--tall:${p.tall}px"` : ''}>${p.items.map(([n, r, big], k) => `<button type="button"${big ? ' class="full"' : ''} data-k="${k}" style="--r:${r}" aria-label="Open image ${k + 1} of ${p.items.length}">${pic(`${p.dir}/${n}.jpg`, `${p.title}, image ${k + 1}`, `(max-width:760px) ${r > 1 || big ? 90 : 45}vw, ${r > 1 ? 34 : big ? 30 : 20}vw`, '', p.sec === 'drawings')}</button>`).join('')}</div>`;
 const watch = (p) => 'https://www.youtube.com/watch?v=' + encodeURIComponent(p.yt);
 const projectPage = (p) => {
   const s = sections.find((x) => x.id === p.sec);
