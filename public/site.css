@@ -41,6 +41,8 @@ main:focus{outline:0}
 .opt{display:block;padding:4px 0;text-align:left;font-size:min(calc((100vw - 80px)/7.3),80px,10.8vh);line-height:.7;white-space:pre;opacity:.3}
 .opt.on{opacity:1}
 .opt span{pointer-events:none}
+/* with a mouse: the letters stay white and a green glow sits behind the section being pointed at */
+@media (hover:hover){.opt:hover{color:inherit}.list:hover .open .opt{text-shadow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.72)}}
 .drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
 .open .drop{grid-template-rows:1fr;visibility:visible}
 .drop>div{overflow:hidden;min-height:0}
@@ -125,7 +127,7 @@ dialog .x{position:absolute;top:18px;right:var(--pad);margin:0;filter:drop-shado
 @keyframes slide{from{transform:translateX(100%)}}
 @keyframes warmUp{0%{opacity:0;filter:brightness(.2) grayscale(1)}12%{opacity:.35}20%{opacity:.12}55%{opacity:.75;filter:brightness(.6) grayscale(.7)}100%{opacity:1;filter:none}}
 /* section titles: a faint waver as they come up to brightness, never going dark */
-@keyframes wake{0%{opacity:.3}22%{opacity:.62}32%{opacity:.52}55%{opacity:.88}66%{opacity:.78}100%{opacity:1}}
+@keyframes wake{0%{opacity:.3;text-shadow:none}20%{opacity:.7;text-shadow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.72)}32%{opacity:.5;text-shadow:0 0 .16em rgba(165,192,145,.06),0 0 .6em rgba(118,152,96,.14)}52%{opacity:.95;text-shadow:0 0 .16em rgba(165,192,145,.34),0 0 .6em rgba(118,152,96,.72)}64%{opacity:.76;text-shadow:0 0 .16em rgba(165,192,145,.06),0 0 .6em rgba(118,152,96,.14)}100%{opacity:1}}
 @keyframes waver{0%,100%{opacity:1}25%{opacity:.82}45%{opacity:.94}60%{opacity:.86}}
 @keyframes tubeA{0%,8%{opacity:0}9%,20%{opacity:.75;color:#a5c48c;text-shadow:0 0 .5em #6d9a55}21%,44%{opacity:.08}45%{opacity:1;color:#d6e8c8;text-shadow:0 0 .5em #6d9a55}62%{opacity:.7;color:#d6e8c8;text-shadow:0 0 .5em #6d9a55}72%,100%{opacity:1}}
 @keyframes tubeB{0%,16%{opacity:0}17%,24%{opacity:.5;color:#a5c48c;text-shadow:0 0 .5em #6d9a55}25%,52%{opacity:.05}53%{opacity:.95;color:#d6e8c8;text-shadow:0 0 .5em #6d9a55}70%{opacity:.75;color:#d6e8c8;text-shadow:0 0 .5em #6d9a55}80%,100%{opacity:1}}
